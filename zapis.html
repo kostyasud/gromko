@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Записаться — громко.</title>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="signup">
+  <main>
+    <section class="section">
+      <div class="wrap">
+        <p class="kicker">Заявка</p>
+        <h1>Записаться</h1>
+        <p id="signup-about">Общая заявка. Команда ответит и скажет, есть ли место.</p>
+        <form class="form" data-form="signup">
+          <input type="hidden" name="event" value="">
+          <input type="hidden" name="product" value="">
+          <label>Имя
+            <input name="name" required autocomplete="name">
+          </label>
+          <label>Телефон
+            <input name="phone" type="tel" required autocomplete="tel" placeholder="+7">
+          </label>
+          <label>Почта
+            <input name="email" type="email" required autocomplete="email">
+          </label>
+          <label>Куда заявка
+            <select name="who">
+              <option value="">Пока не выбрал</option>
+              <option value="pedagog">Педагогам</option>
+              <option value="parent">Родителям</option>
+              <option value="teen">Подросткам</option>
+              <option value="family">На встречу всей семьёй</option>
+            </select>
+          </label>
+          <label>Сколько человек
+            <input name="people" type="number" min="1" max="20" value="1" required>
+          </label>
+          <fieldset>
+            <legend>Будет ребёнок?</legend>
+            <label class="check"><input type="radio" name="child" value="no" checked> Нет</label>
+            <label class="check"><input type="radio" name="child" value="yes"> Да, напишу возраст</label>
+          </fieldset>
+          <div id="ages" class="ages hidden">
+            <label>Возраст ребёнка
+              <input name="age" inputmode="numeric">
+            </label>
+            <button class="btn btn-ghost" id="add-age" type="button">Добавить ещё возраст</button>
+          </div>
+          <div id="parent-fields" class="hidden">
+            <p>Гостю меньше 18 лет. Записывает родитель.</p>
+            <label>Имя родителя
+              <input name="parent" autocomplete="name">
+            </label>
+            <label>Телефон родителя
+              <input name="parent_phone" type="tel" autocomplete="tel">
+            </label>
+          </div>
+          <label>Комментарий
+            <textarea name="comment"></textarea>
+          </label>
+          <label class="check">
+            <input name="consent" type="checkbox" required>
+            <span>Соглашаюсь на обработку персональных данных.</span>
+          </label>
+          <button class="btn" type="submit">Отправить заявку</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script src="js/data.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

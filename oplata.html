@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Оплата — громко.</title>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="pay">
+  <main>
+    <section class="section">
+      <div class="wrap">
+        <p class="kicker">Оплата</p>
+        <div id="pay-summary" class="card"></div>
+        <form class="form" data-form="pay" style="margin-top:16px">
+          <input type="hidden" name="product" value="">
+          <input type="hidden" name="sum" value="">
+          <input type="hidden" name="people" value="">
+          <label>Имя
+            <input name="name" required autocomplete="name">
+          </label>
+          <label>Телефон
+            <input name="phone" type="tel" required autocomplete="tel">
+          </label>
+          <label>Почта
+            <input name="email" type="email" required autocomplete="email">
+          </label>
+          <label class="check">
+            <input name="consent" type="checkbox" required>
+            <span>Соглашаюсь на обработку персональных данных.</span>
+          </label>
+          <button class="btn btn-red" type="submit">Оплатить</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script src="js/data.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

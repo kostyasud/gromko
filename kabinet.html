@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кабинет — громко.</title>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="cabinet">
+  <main>
+    <section class="section">
+      <div class="wrap">
+        <div id="cabinet"></div>
+        <form class="form" id="login-form" data-form="login" data-step="contact">
+          <div class="anchor" id="vhod"></div>
+          <label>Телефон или почта
+            <input name="contact" autocomplete="username" placeholder="+7 или имя@почта.ru">
+          </label>
+          <div data-code class="hidden">
+            <label>Код из четырёх цифр
+              <input name="code" inputmode="numeric" maxlength="4" placeholder="0000">
+            </label>
+          </div>
+          <button class="btn" type="submit">Получить код</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script src="js/data.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>
