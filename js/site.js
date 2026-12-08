@@ -64,6 +64,7 @@
     var proto = document.createElement("div");
     proto.className = "proto";
     proto.innerHTML =
+      '<span>Красная черта — в материалах этого нет.</span>' +
       '<div class="proto-actions">' +
       '<a href="voprosy.html">Открытые вопросы</a>' +
       '<a href="komanda.html">Заявки</a>' +
@@ -92,11 +93,12 @@
       '<a href="' + G.site + '">gromko-project.com</a><br>' +
       '<a href="' + G.telegram + '" target="_blank" rel="noopener">@gromko.project</a></p>' +
       '<div class="socs"><a href="' + G.telegram + '" target="_blank" rel="noopener"><img src="assets/social-2.svg" alt="Telegram"></a>' +
-      '<img src="assets/social-1.svg" alt="Instagram"></div></div>' +
+      '<img src="assets/social-1.svg" alt="Instagram, адрес не прислали"></div></div>' +
       '<div><p><a href="pedagogam.html">Педагогам</a><br><a href="roditelyam.html">Родителям</a><br>' +
       '<a href="podrostkam.html">Подросткам</a><br><a href="index.html#bezvuchno">Беззвучно</a><br>' +
       '<a href="o-proekte.html">О проекте</a><br><a href="organizaciyam.html">Для организаций</a></p></div>' +
-      "<div><p>Документы: оферта, политика конфиденциальности.</p></div></div>";
+      "<div><p>Документы: оферта, политика конфиденциальности.</p>" +
+      "<p>Оферты в материалах нет. Политика персональных данных и политика cookie лежат файлами в папке проекта и на сайт не выложены.</p></div></div>";
     document.body.appendChild(footer);
 
     var toggle = header.querySelector(".nav-toggle");
@@ -117,15 +119,18 @@
 
   function applyHero() {
     var cta = document.getElementById("hero-cta");
+    var note = document.getElementById("hero-note");
     if (!cta) return;
     if (freeOn()) {
       cta.textContent = "Записаться";
       cta.href = "zapis.html";
       cta.classList.remove("btn-red");
+      if (note) note.textContent = "Бесплатная встреча в материалах не назначена. Кнопка сейчас показывает, как будет выглядеть запись, когда дата появится.";
     } else {
       cta.textContent = "Оформить подписку";
       cta.href = "#bezvuchno";
       cta.classList.add("btn-red");
+      if (note) note.textContent = "Ближайшей бесплатной встречи в материалах нет. Новогодняя афиша платная, поэтому на её месте кнопка «Оформить подписку». Когда появится бесплатная встреча, кнопка станет «Записаться» и откроет общую форму.";
     }
   }
 
@@ -353,15 +358,16 @@
       form.querySelector("[name=product]").value = "Новый год, 26 декабря";
       form.querySelector("[name=sum]").value = String(res.total);
       form.querySelector("[name=people]").value = String(res.people || 3);
+      var warn = res.short ? " Для одного или двух человек правило цены не задано, сумма как за семью из трёх." : "";
       box.innerHTML = "<h2>Новый год, 26 декабря</h2><p>" +
         res.people + " чел. · ступень «" + res.tier + "» · <b>" + G.rub(res.total) + "</b></p><p class=\"small\">" +
-        h(G.event.when) + ", " + h(G.event.time) + "</p>";
+        h(G.event.dateNote) + warn + "</p>";
     } else if (q.product === "teacher-group") {
       form.querySelector("[name=product]").value = "Группа поддержки педагогов";
       form.querySelector("[name=sum]").value = "9900";
-      box.innerHTML = "<h2>Группа поддержки педагогов</h2><p><b>9 900 ₽</b> за месяц.</p>";
+      box.innerHTML = "<h2>Группа поддержки педагогов</h2><p><b>9 900 ₽</b> за месяц. Раннюю цену из ТЗ не подставляю: там стоит вопросительный знак.</p>";
     } else {
-      box.innerHTML = "<h2>Оплата</h2><p>Сначала выберите встречу.</p>";
+      box.innerHTML = "<h2>Оплата</h2><p>Оплата открывается из заявки на встречу. Подписка в этой версии не оплачивается.</p>";
       form.querySelector("[type=submit]").disabled = true;
     }
   }
