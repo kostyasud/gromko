@@ -70,7 +70,6 @@
     proto.innerHTML =
       '<span>Красная черта — в материалах этого нет.</span>' +
       '<div class="proto-actions">' +
-      '<a href="voprosy.html">Что решили</a>' +
       '<a href="komanda.html">Заявки</a>' +
       '<a href="kabinet.html">Кабинет</a>' +
       '<span>Бесплатная встреча <button type="button" id="free-toggle">' +
