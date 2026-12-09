@@ -68,7 +68,6 @@
     var proto = document.createElement("div");
     proto.className = "proto";
     proto.innerHTML =
-      '<span>Красная черта — в материалах этого нет.</span>' +
       '<div class="proto-actions">' +
       '<a href="komanda.html">Заявки</a>' +
       '<a href="kabinet.html">Кабинет</a>' +
