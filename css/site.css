@@ -149,7 +149,11 @@ h3 {
   margin-bottom: 14px;
 }
 
-.hero { padding: 64px 0 28px; background: #fff; }
+.hero { padding: 72px 0 40px; background: #fff; }
+.hero h1 { margin-bottom: 28px; max-width: 8em; }
+.hero .lead { margin-bottom: 10px; }
+.hero .phrase { max-width: 28rem; margin-bottom: 32px; font-size: 20px; }
+.hero .actions { margin-bottom: 16px; }
 .hero-grid, .split, .doors, .two { display: grid; gap: 32px; }
 .hero-grid { grid-template-columns: 1.4fr 0.8fr; align-items: end; }
 .split { grid-template-columns: 1fr 1fr; align-items: start; }
@@ -232,8 +236,35 @@ h3 {
   max-width: 40rem;
 }
 #afisha .gap { color: #cfcfcf; }
-#afisha .btn { background: var(--red); border-color: var(--red); }
-#afisha .btn:hover { background: #fff; color: var(--ink); border-color: #fff; }
+.event-card {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.92fr) 1.08fr;
+  gap: 36px;
+  align-items: start;
+}
+.event-facts {
+  background: #fff;
+  color: var(--ink);
+  padding: 28px;
+}
+.event-facts h3 { color: var(--ink); font-size: clamp(28px, 3vw, 40px); }
+.event-facts .kicker { color: var(--red); }
+.facts { display: grid; gap: 14px; margin: 0 0 20px; }
+.facts div { display: grid; grid-template-columns: 72px 1fr; gap: 12px; }
+.facts dt {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.facts dd { margin: 0; }
+#afisha .event-facts .gap { color: #5c5c5c; }
+#afisha .event-copy,
+#afisha .event-copy p,
+#afisha .event-copy li { color: #fff; }
+#afisha .btn { background: var(--red); border-color: var(--red); color: #fff; }
+#afisha .event-facts .btn:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
 fieldset { border: 0; margin: 0; padding: 0; }
 legend { padding: 0; margin-bottom: 8px; font-weight: 700; }
 .stats.stack { grid-template-columns: 1fr; }
@@ -548,7 +579,7 @@ ul, ol { max-width: 42rem; }
   }
   .nav.open { display: flex; }
   .nav a { font-size: 26px; }
-  .hero-grid, .split, .two, .doors, .volumes, .people, .stats, .prices, .foot, .event, .need-list {
+  .hero-grid, .split, .two, .doors, .volumes, .people, .stats, .prices, .foot, .event, .need-list, .event-card, .facts div {
     grid-template-columns: 1fr;
   }
   .wrap { width: min(var(--max), calc(100% - 32px)); }

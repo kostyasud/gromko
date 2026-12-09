@@ -1,5 +1,5 @@
 (function () {
-  var eventDateNote = "26 декабря 2026, сбор в 16:30, до 18:00. Часовой пояс в анонсе не указан.";
+  var eventDateNote = "26 декабря 2026, сбор в 16:30, до 18:00, московское время.";
 
   function priceForPeople(count, now) {
     var date = now || new Date();
@@ -39,7 +39,14 @@
     phoneHref: "tel:+79057865539",
     site: "https://gromko-project.com/",
     telegram: "https://t.me/gromko.project",
-    telegramTicket: "https://t.me/anna_shi1",
+    instagram: "https://www.instagram.com/gromko.project/",
+    seller: {
+      name: "Шилова Анна Сергеевна",
+      status: "самозанятый",
+      inn: "773122371548",
+      email: "shilova.anna.work@gmail.com"
+    },
+    refund: "Всю сумму можно вернуть за 2 дня до дня встречи.",
     event: {
       id: "ny2026",
       title: "ГРОМКО празднует Новый год",

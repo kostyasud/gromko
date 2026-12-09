@@ -15,8 +15,9 @@
         <form class="form" data-form="pay" style="margin-top:16px">
           <input type="hidden" name="product" value="">
           <input type="hidden" name="sum" value="">
-          <input type="hidden" name="people" value="">
-          <p class="gap">В ответах личный кабинет — вторая версия. Как платить в первой, вы просили решить так, чтобы человек не слился. Здесь оплата без регистрации. Это решение скелета, не текст из ТЗ.</p>
+          <label id="pay-people" class="hidden">Сколько человек
+            <input name="people" type="number" min="1" max="20" value="3">
+          </label>
           <label>Имя
             <input name="name" required autocomplete="name">
           </label>
@@ -31,6 +32,9 @@
             <span>Соглашаюсь на обработку персональных данных.</span>
           </label>
           <button class="btn btn-red" type="submit">Оплатить</button>
+          <p>Чек выставляет Шилова Анна Сергеевна, самозанятый. ИНН 773122371548. Чек приходит на shilova.anna.work@gmail.com.</p>
+          <p>Всю сумму можно вернуть за 2 дня до дня встречи.</p>
+          <p class="gap">Текст оферты и соглашения ещё проверят и пришлют.</p>
         </form>
       </div>
     </section>

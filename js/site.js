@@ -5,11 +5,11 @@
   var nav = [
     ["pedagogam", "pedagogam.html", "Педагогам"],
     ["parents", "roditelyam.html", "Родителям"],
-    ["teens", "podrostkam.html", "Подросткам"],
+    ["org", "organizaciyam.html", "Для организаций"],
     ["bez", "index.html#bezvuchno", "Беззвучно"],
-    ["about", "o-proekte.html", "О проекте"],
-    ["org", "organizaciyam.html", "Для организаций"]
+    ["about", "o-proekte.html", "О проекте"]
   ];
+  var statuses = ["новая", "отправили информацию", "напомнили", "ждём оплату", "оплачено", "закрыта"];
 
   function h(text) {
     return String(text == null ? "" : text)
@@ -55,6 +55,10 @@
     return localStorage.getItem("gromko-free") === "1";
   }
 
+  function soldOn() {
+    return localStorage.getItem("gromko-sold") === "1";
+  }
+
   function renderChrome() {
     var links = nav.map(function (item) {
       var current = item[0] === page ? ' aria-current="page"' : "";
@@ -66,11 +70,14 @@
     proto.innerHTML =
       '<span>Красная черта — в материалах этого нет.</span>' +
       '<div class="proto-actions">' +
-      '<a href="voprosy.html">Открытые вопросы</a>' +
+      '<a href="voprosy.html">Что решили</a>' +
       '<a href="komanda.html">Заявки</a>' +
       '<a href="kabinet.html">Кабинет</a>' +
       '<span>Бесплатная встреча <button type="button" id="free-toggle">' +
       (freeOn() ? "назначена" : "не назначена") +
+      "</button></span>" +
+      '<span>Билеты 26 декабря <button type="button" id="sold-toggle">' +
+      (soldOn() ? "закончились" : "есть") +
       "</button></span></div>";
     document.body.insertBefore(proto, document.body.firstChild);
 
@@ -93,12 +100,14 @@
       '<a href="' + G.site + '">gromko-project.com</a><br>' +
       '<a href="' + G.telegram + '" target="_blank" rel="noopener">@gromko.project</a></p>' +
       '<div class="socs"><a href="' + G.telegram + '" target="_blank" rel="noopener"><img src="assets/social-2.svg" alt="Telegram"></a>' +
-      '<img src="assets/social-1.svg" alt="Instagram, адрес не прислали"></div></div>' +
+      '<a href="' + G.instagram + '" target="_blank" rel="noopener"><img src="assets/social-1.svg" alt="Instagram"></a></div>' +
+      "<p>Очно — Москва. Онлайн — для всех. Время встреч — московское.</p>" +
+      "<p class=\"gap\">Почту для «Громко» ещё сделают. Публичный адрес сюда не ставлю.</p></div>" +
       '<div><p><a href="pedagogam.html">Педагогам</a><br><a href="roditelyam.html">Родителям</a><br>' +
-      '<a href="podrostkam.html">Подросткам</a><br><a href="index.html#bezvuchno">Беззвучно</a><br>' +
-      '<a href="o-proekte.html">О проекте</a><br><a href="organizaciyam.html">Для организаций</a></p></div>' +
+      '<a href="organizaciyam.html">Для организаций</a><br><a href="index.html#bezvuchno">Беззвучно</a><br>' +
+      '<a href="o-proekte.html">О проекте</a></p></div>' +
       "<div><p>Документы: оферта, политика конфиденциальности.</p>" +
-      "<p>Оферты в материалах нет. Политика персональных данных и политика cookie лежат файлами в папке проекта и на сайт не выложены.</p></div></div>";
+      "<p>Оферту и два соглашения ещё проверят и пришлют. Пока на сайт не выложены.</p></div></div>";
     document.body.appendChild(footer);
 
     var toggle = header.querySelector(".nav-toggle");
@@ -115,6 +124,12 @@
       if (page === "home") applyHero();
       this.textContent = freeOn() ? "назначена" : "не назначена";
     });
+    proto.querySelector("#sold-toggle").addEventListener("click", function () {
+      localStorage.setItem("gromko-sold", soldOn() ? "0" : "1");
+      applySold();
+      if (page === "pay") fillPay();
+      this.textContent = soldOn() ? "закончились" : "есть";
+    });
   }
 
   function applyHero() {
@@ -125,12 +140,28 @@
       cta.textContent = "Записаться";
       cta.href = "zapis.html";
       cta.classList.remove("btn-red");
-      if (note) note.textContent = "Бесплатная встреча в материалах не назначена. Кнопка сейчас показывает, как будет выглядеть запись, когда дата появится.";
+      if (note) note.textContent = "Даты бесплатной встречи всё ещё нет. Кнопка показывает, как будет выглядеть запись.";
     } else {
       cta.textContent = "Оформить подписку";
       cta.href = "#bezvuchno";
       cta.classList.add("btn-red");
-      if (note) note.textContent = "Ближайшей бесплатной встречи в материалах нет. Новогодняя афиша платная, поэтому на её месте кнопка «Оформить подписку». Когда появится бесплатная встреча, кнопка станет «Записаться» и откроет общую форму.";
+      if (note) note.textContent = "Бесплатной встречи в материалах нет.";
+    }
+  }
+
+  function applySold() {
+    var cta = document.getElementById("ticket-cta");
+    if (!cta) return;
+    if (soldOn()) {
+      cta.textContent = "Билеты закончились";
+      cta.classList.add("is-off");
+      cta.removeAttribute("href");
+      cta.setAttribute("aria-disabled", "true");
+    } else {
+      cta.textContent = "Купить билет";
+      cta.classList.remove("is-off");
+      cta.href = "oplata.html?event=ny2026&people=3";
+      cta.removeAttribute("aria-disabled");
     }
   }
 
@@ -283,11 +314,7 @@
       showSuccess(form, "Заявка сохранена", "");
       return;
     }
-    var extra = "";
-    if (kind === "signup" && data.get("event") === "ny2026") {
-      extra = " <a href=\"oplata.html?event=ny2026&people=" + h(data.get("people") || "3") + "\">К оплате</a>.";
-    }
-    showSuccess(form, "Заявка сохранена", "Место само не бронируется." + extra);
+    showSuccess(form, "Заявка сохранена", "");
   }
 
   function setTeen(on) {
@@ -329,22 +356,24 @@
     var form = document.querySelector("form[data-form=signup]");
     if (!form) return;
     var q = params();
+    if (q.event === "ny2026") {
+      location.replace("oplata.html?event=ny2026&people=" + encodeURIComponent(q.people || "3"));
+      return;
+    }
     if (q.people) {
       var people = form.querySelector("[name=people]");
       if (people) people.value = q.people;
     }
     if (q.event) form.querySelector("[name=event]").value = q.event;
     if (q.product) form.querySelector("[name=product]").value = q.product;
-    if (q.who) form.querySelector("[name=who]").value = q.who;
+    if (q.who === "teen") form.querySelector("[name=who]").value = "parent";
+    else if (q.who) form.querySelector("[name=who]").value = q.who;
     var title = document.getElementById("signup-about");
     if (!title) return;
-    if (q.event === "ny2026") title.textContent = "Заявка на Новый год, 26 декабря. Это не бронь места.";
-    else if (q.product === "teacher-group") title.textContent = "Заявка в группу поддержки педагогов. Место не бронируется, пока команда не ответит.";
+    if (q.product === "teacher-group") title.textContent = "Заявка в группу поддержки педагогов. Место не бронируется, пока команда не ответит.";
     else if (q.who === "pedagog") title.textContent = "Заявка с двери педагогов.";
-    else if (q.who === "parent") title.textContent = "Заявка с двери родителей.";
-    else if (q.who === "teen") title.textContent = "Заявка с двери подростков. Если гостю нет 18 лет, ниже попросим телефон родителя.";
+    else if (q.who === "parent" || q.who === "teen") title.textContent = "Заявка с двери родителей. Если участнику нет 18 лет, форму заполняет родитель.";
     else title.textContent = "Общая заявка. Команда ответит и скажет, есть ли место.";
-    if (q.who === "teen") setTeen(true);
   }
 
   function fillPay() {
@@ -352,16 +381,41 @@
     if (!box) return;
     var q = params();
     var form = document.querySelector("form[data-form=pay]");
+    var peopleLabel = document.getElementById("pay-people");
+    var peopleInput = form.querySelector("[name=people]");
+    form.classList.remove("hidden");
+    if (peopleLabel) peopleLabel.classList.add("hidden");
+    if (peopleInput) {
+      peopleInput.required = false;
+      peopleInput.disabled = true;
+    }
+    if (q.event === "ny2026" && soldOn()) {
+      box.innerHTML = "<h2>Новый год, 26 декабря</h2><p>Билеты закончились.</p>";
+      form.classList.add("hidden");
+      return;
+    }
     if (q.event === "ny2026") {
-      var people = q.people || "3";
-      var res = G.priceForPeople(people);
-      form.querySelector("[name=product]").value = "Новый год, 26 декабря";
-      form.querySelector("[name=sum]").value = String(res.total);
-      form.querySelector("[name=people]").value = String(res.people || 3);
-      var warn = res.short ? " Для одного или двух человек правило цены не задано, сумма как за семью из трёх." : "";
-      box.innerHTML = "<h2>Новый год, 26 декабря</h2><p>" +
-        res.people + " чел. · ступень «" + res.tier + "» · <b>" + G.rub(res.total) + "</b></p><p class=\"small\">" +
-        h(G.event.dateNote) + warn + "</p>";
+      if (peopleLabel) peopleLabel.classList.remove("hidden");
+      if (peopleInput) {
+        peopleInput.disabled = false;
+        peopleInput.required = true;
+        if (q.people) peopleInput.value = q.people;
+        if (!peopleInput.value) peopleInput.value = "3";
+      }
+      function drawTicket() {
+        var res = G.priceForPeople(peopleInput.value);
+        form.querySelector("[name=product]").value = "Новый год, 26 декабря";
+        form.querySelector("[name=sum]").value = String(res.total);
+        var warn = res.short ? " Для одного или двух человек цену ещё не назвали. Пока считаю сумму как за семью из трёх." : "";
+        box.innerHTML = "<h2>Новый год, 26 декабря</h2><p>" +
+          res.people + " чел. · ступень «" + h(res.tier) + "» · <b>" + G.rub(res.total) + "</b></p><p class=\"small\">" +
+          h(G.event.dateNote) + warn + "</p>";
+      }
+      if (peopleInput && !peopleInput.getAttribute("data-wired")) {
+        peopleInput.setAttribute("data-wired", "1");
+        peopleInput.addEventListener("input", drawTicket);
+      }
+      drawTicket();
     } else if (q.product === "teacher-group") {
       form.querySelector("[name=product]").value = "Группа поддержки педагогов";
       form.querySelector("[name=sum]").value = "9900";
@@ -394,6 +448,7 @@
       "<h1>Кабинет</h1><p>Вы вошли как " + h(user) + ".</p>" +
       "<h2>Мои записи</h2><div class=\"table-wrap\"><table><tr><th>Что</th><th>Статус</th><th>Сумма</th></tr>" + rows + "</table></div>" +
       "<h2>Подписка</h2><p>Подписки нет.</p>" +
+      "<h2>Беззвучно</h2><p><a href=\"index.html#bezvuchno\">Ассистент</a>. На первом этапе бесплатно, если вы подписаны на нас в Instagram и Telegram.</p>" +
       "<p><button type=\"button\" class=\"btn btn-ghost\" id=\"logout\">Выйти</button></p>";
     document.getElementById("logout").addEventListener("click", function () {
       sessionStorage.removeItem("gromko-user");
@@ -417,9 +472,13 @@
         return "<tr data-i=\"" + index + "\"><td>" + h(new Date(item.created).toLocaleString("ru-RU")) +
           "</td><td>" + h(item.type) + "<br><span class=\"small\">" + h(item.source) + "</span></td><td>" + h(who) +
           "<br><span class=\"small\">" + h(item.phone || item.email || "") + "</span></td><td>" + h(what) +
-          "</td><td><select data-status>" + ["новая", "в работе", "ждём оплату", "оплачено", "закрыта"].map(function (status) {
-            return "<option" + (status === item.status ? " selected" : "") + ">" + status + "</option>";
-          }).join("") + "</select></td><td><input data-owner value=\"" + h(item.owner) + "\" placeholder=\"имя\"></td>" +
+          "</td><td><select data-status>" + (function () {
+            var options = statuses.slice();
+            if (item.status && options.indexOf(item.status) === -1) options.unshift(item.status);
+            return options.map(function (status) {
+              return "<option" + (status === item.status ? " selected" : "") + ">" + status + "</option>";
+            }).join("");
+          })() + "</select></td><td><input data-owner value=\"" + h(item.owner) + "\" placeholder=\"имя\"></td>" +
           "<td><input data-reply value=\"" + h(item.reply) + "\" placeholder=\"что ответили\"></td></tr>";
       }).join("") + "</table>";
 
@@ -454,7 +513,7 @@
       '<button class="assist-open" type="button" aria-label="Написать беззвучно">Без<br>звучно</button>' +
       '<div class="assist-panel hidden" role="dialog" aria-label="Беззвучно">' +
       '<div class="assist-head"><b>Беззвучно</b><button class="icon-btn" type="button" data-close aria-label="Закрыть">×</button></div>' +
-      '<div class="assist-log" id="assist-log"><div class="bubble">Можно не вслух. Напиши, как есть. Я прочитаю.</div></div>' +
+      '<div class="assist-log" id="assist-log"><div class="bubble">Можно не вслух. Напиши, как есть. Я прочитаю. На первом этапе это бесплатно, если вы подписаны на нас в Instagram и Telegram.</div></div>' +
       '<form class="assist-form" id="assist-form"><input name="text" placeholder="Написать, как есть" aria-label="Сообщение"><button class="btn" type="submit">Отправить</button></form></div>';
     document.body.appendChild(root);
     var panel = root.querySelector(".assist-panel");
@@ -491,6 +550,7 @@
     renderAssistant();
     renderAfisha();
     applyHero();
+    applySold();
     bindCalc();
     bindForms();
     bindConditional();

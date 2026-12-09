@@ -25,13 +25,11 @@
           <label>Почта
             <input name="email" type="email" required autocomplete="email">
           </label>
-          <p class="gap">В ответе просили только имя, число людей и возраст ребёнка. Телефон и почту добавил я: иначе некому ответить и некуда прислать чек.</p>
           <label>Куда заявка
             <select name="who">
               <option value="">Пока не выбрал</option>
               <option value="pedagog">Педагогам</option>
               <option value="parent">Родителям</option>
-              <option value="teen">Подросткам</option>
               <option value="family">На встречу всей семьёй</option>
             </select>
           </label>
@@ -49,21 +47,13 @@
             </label>
             <button class="btn btn-ghost" id="add-age" type="button">Добавить ещё возраст</button>
           </div>
-          <div id="parent-fields" class="hidden">
-            <p>Гостю меньше 18 лет. Записывает родитель.</p>
-            <label>Имя родителя
-              <input name="parent" autocomplete="name">
-            </label>
-            <label>Телефон родителя
-              <input name="parent_phone" type="tel" autocomplete="tel">
-            </label>
-          </div>
+          <p class="small">Если участнику нет 18 лет, эту же форму заполняет родитель.</p>
           <label>Комментарий
             <textarea name="comment"></textarea>
           </label>
           <label class="check">
             <input name="consent" type="checkbox" required>
-            <span>Соглашаюсь на обработку персональных данных. Оферты пока нет, отдельную галочку под неё не ставлю.</span>
+            <span>Соглашаюсь на обработку персональных данных. Текст оферты ещё проверят и пришлют.</span>
           </label>
           <button class="btn" type="submit">Отправить заявку</button>
         </form>
