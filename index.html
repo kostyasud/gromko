@@ -4,54 +4,93 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>громко. — Здесь не просят потише</title>
-  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/site.css?v=6">
 </head>
 <body data-page="home">
   <main>
     <section class="hero">
       <div class="wrap">
         <h1>Здесь не просят потише</h1>
-        <p class="lead">Пространство поддержки для тех, кто растит, учит и сопровождает детей.</p>
-        <p class="phrase">Громкий ты, тихий или беззвучный. Для семей и педагогов.</p>
+        <p class="lead">Среда, где каждому есть место. Громкий ты, тихий или беззвучный.</p>
+        <p class="phrase">Для тех, кто: растит, учит и сопровождает детей.</p>
         <div class="actions">
-          <a class="btn btn-red" id="hero-cta" href="#bezvuchno">Оформить подписку</a>
-          <button class="btn btn-ghost" type="button" data-open-assist>Написать беззвучно</button>
+          <a class="btn btn-red" href="roditelyam.html">Я родитель</a>
+          <a class="btn" href="pedagogam.html">Я педагог</a>
         </div>
-        <p class="small" id="hero-note"></p>
         <p class="gap">Текст оферты ещё проверят и пришлют. Галочку согласия с офертой пока не ставлю.</p>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="dveri">
+      <div class="wrap">
+        <div class="door-row">
+          <article class="door door-teach">
+            <h2><a href="pedagogam.html">Педагогская</a></h2>
+            <p>Педагог заряжает детей и родителей, но кто заряжает его? Мы заботимся о тех, кто заботится обо всех.</p>
+            <a class="btn" href="pedagogam.html">Записаться</a>
+          </article>
+          <article class="door">
+            <h2><a href="roditelyam.html">Дело семейное</a></h2>
+            <p>Мамы и папы всё время должны быть для кого-то опорой. А кто опора для них? Мы та среда, где можно опереться друг на друга.</p>
+            <a class="btn btn-ghost" href="roditelyam.html">Присоединиться</a>
+          </article>
+        </div>
+        <p class="gap">Блок для организаций пока скрыт: его оформят позже.</p>
+      </div>
+    </section>
+
+    <section class="section" id="pro-nas">
       <div class="wrap split">
         <div>
-          <p class="kicker">Миссия</p>
-          <h2>Среда, где каждому есть место</h2>
-          <p>Мы поддерживаем тех, кто каждый день поддерживает детей.</p>
-        </div>
-        <div>
-          <p>Мы создаём среду, где возвращаем родителю и педагогу право быть человеком: уставшим, злым, потерянным — среди своих, за общим делом, песней и разговором.</p>
+          <p class="kicker">Аня и Алёна</p>
+          <h2>Педагоги и психологи. Королевы родительских чатов в отставке.</h2>
+          <p>Решили, что каждому нужно место, где можно громко, — и сделали его.</p>
           <p><a href="o-proekte.html">О проекте</a></p>
         </div>
+        <div class="people">
+          <article class="person">
+            <div class="photo">Портрет Ани. Команда отберёт снимки, будут кадры со встречи 26 декабря.</div>
+            <h3>Аня Шилова</h3>
+            <p class="role">Психолог и педагог, креативный продюсер</p>
+          </article>
+          <article class="person">
+            <div class="photo">Портрет Алёны. Команда отберёт снимки, будут кадры со встречи 26 декабря.</div>
+            <h3>Алёна Прохорова</h3>
+            <p class="role">Педагог, идейный вдохновитель</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="o-proekte-home">
+      <div class="wrap">
+        <p class="kicker"><a href="o-proekte.html">О проекте</a></p>
+        <h2>Среда, где каждому есть место</h2>
+        <p class="lead">Мы поддерживаем тех, кто каждый день поддерживает детей и&nbsp;создаём среду, где возвращаем родителю и&nbsp;педагогу право быть человеком: уставшим, злым, потерянным — среди своих, за общим делом, песней и&nbsp;разговором.</p>
       </div>
     </section>
 
     <section class="section" id="gromkost">
       <div class="wrap">
         <h2>Три громкости</h2>
-        <p>В проекте три направления — Семейное, Педагогская (внутри которой мы дополнительно разрабатываем программы для организаций), Беззвучно. И в каждом есть продукты, настроенные на разную громкость:</p>
         <div class="volumes">
           <article class="vol vol-loud">
-            <b>Громко</b>
-            <p>Живые встречи, где поют и шумят.</p>
+            <button class="vol-btn" type="button" data-fold aria-expanded="false" aria-controls="vol-loud">Громко</button>
+            <div id="vol-loud" class="vol-more hidden">
+              <p>Живые встречи, где поют и шумят.</p>
+            </div>
           </article>
           <article class="vol vol-quiet">
-            <b>Тихо</b>
-            <p>Группы поддержки и разборы один на один.</p>
+            <button class="vol-btn" type="button" data-fold aria-expanded="false" aria-controls="vol-quiet">Тихо</button>
+            <div id="vol-quiet" class="vol-more hidden">
+              <p>Группы поддержки и разборы один на один.</p>
+            </div>
           </article>
           <article class="vol vol-silent">
-            <b>Беззвучно</b>
-            <p>ИИ-ассистент, которому можно написать в 23:40, когда дома все спят, а нужно поговорить.</p>
+            <button class="vol-btn" type="button" data-fold aria-expanded="false" aria-controls="vol-silent">Беззвучно</button>
+            <div id="vol-silent" class="vol-more hidden">
+              <p>ИИ-ассистент, которому можно написать в 23:40, когда дома все спят, а нужно поговорить.</p>
+            </div>
           </article>
         </div>
         <p>Пометка «Тихо» в прайсе — тег рядом с продуктом, а не название тарифа. Тариф называется продуктом: «группа поддержки».</p>
@@ -60,68 +99,28 @@
       </div>
     </section>
 
-    <section class="section" id="dveri">
-      <div class="wrap">
-        <p class="kicker">Поддержка для себя или своей семьи</p>
-        <div class="doors">
-          <div class="door-list">
-            <article class="door door-teach">
-              <h3><a href="pedagogam.html">Педагогская</a></h3>
-              <p>Педагог заряжает детей и родителей, но кто заряжает его? Мы заботимся о тех, кто заботится обо всех.</p>
-              <a class="btn" href="pedagogam.html">Записаться</a>
-            </article>
-            <article class="door">
-              <h3><a href="roditelyam.html">Дело семейное</a></h3>
-              <p>Мамы и папы всё время должны быть для кого-то опорой. А кто опора для них? Мы та среда, где можно опереться друг на друга.</p>
-              <a class="btn btn-ghost" href="roditelyam.html">Присоединиться</a>
-            </article>
-          </div>
-          <aside class="b2b">
-            <p class="b2b-cap">Для организаций</p>
-            <div class="b2b-body">
-              <h3>Школы, детские сады и детские центры</h3>
-              <ul>
-                <li>Программы для команд</li>
-                <li>Тренинги и супервизии</li>
-                <li>Поддержка руководителей</li>
-                <li>Антикризисные решения</li>
-              </ul>
-              <a class="btn btn-white" href="organizaciyam.html#zayavka">Обсудить программу</a>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
-
     <section class="section" id="afisha">
       <div class="wrap">
         <h2>Афиша</h2>
-        <article class="event-card">
-          <div class="event-facts">
-            <p class="kicker">Вся семья · 0+</p>
-            <h3>ГРОМКО празднует Новый год</h3>
-            <dl class="facts">
-              <div><dt>Дата</dt><dd>26 декабря 2026</dd></div>
-              <div><dt>Время</dt><dd>сбор в 16:30, до 18:00, московское время</dd></div>
-              <div><dt>Место</dt><dd>бистро «Фантазёры»</dd></div>
-              <div><dt>Гости</dt><dd>вся семья, 0+</dd></div>
-              <div><dt>Цена</dt><dd>семья из трёх: 5&nbsp;000&nbsp;₽ до 10 декабря, 6&nbsp;500&nbsp;₽ до 23 декабря, затем 8&nbsp;000&nbsp;₽. Сверх трёх человек — 1&nbsp;500&nbsp;₽ за человека.</dd></div>
-            </dl>
-            <p class="gap">Улица бистро и число мест не названы. Цену для одного или двух человек тоже ещё назовут.</p>
-            <p><a class="btn" id="ticket-cta" href="oplata.html?event=ny2026&people=3">Купить билет</a></p>
-          </div>
-          <div class="event-copy">
-            <p>26 декабря ГРОМКО празднует Новый год в бистро «Фантазёры»!</p>
-            <p>Фантазёры сочиняют ради собственного удовольствия или для того, чтобы удовольствие получали другие. Мы в ГРОМКО выбираем оба варианта.</p>
-            <p>План такой:</p>
-            <ul>
-              <li>собираемся всей семьёй;</li>
-              <li>поём хором новогодние песни под живой аккомпанемент (будет музыкант и целое пианино);</li>
-              <li>загадываем желания, а ещё создаём новую традицию: ту самую, которую потом будем повторять каждый год.</li>
-            </ul>
-            <p>Помимо этого в обязательной программе: вкусно есть (закуски входят в стоимость билета), обсуждать громкости уходящего года, читать стихи, зажигать бенгальские огни и обниматься, куда же без этого?</p>
-            <p>Ждём вас, взрослые и не очень, бусинки, вся семья — за одним столом!</p>
-            <p>ГРОМКО — среда, в которой есть место для каждого.</p>
+        <article class="afisha-item">
+          <button class="afisha-toggle" type="button" data-fold aria-expanded="false" aria-controls="ny-more">
+            <span>26 декабря</span>
+            <b>Новый год в бистро «Фантазёры»</b>
+            <span>16:30–18:00</span>
+          </button>
+          <div id="ny-more" class="afisha-more hidden">
+            <div class="event-facts">
+              <dl class="facts">
+                <div><dt>Дата</dt><dd>26 декабря 2026</dd></div>
+                <div><dt>Время</dt><dd>сбор в 16:30, до 18:00, московское время</dd></div>
+                <div><dt>Место</dt><dd>бистро «Фантазёры»</dd></div>
+                <div><dt>Гости</dt><dd>вся семья, 0+</dd></div>
+                <div><dt>Цена</dt><dd>семья из трёх: 5&nbsp;000&nbsp;₽ до 10 декабря, 6&nbsp;500&nbsp;₽ до 23 декабря, затем 8&nbsp;000&nbsp;₽. Сверх трёх человек — 1&nbsp;500&nbsp;₽ за человека.</dd></div>
+              </dl>
+              <p>Собираемся всей семьёй, поём хором новогодние песни и загадываем желания. Закуски входят в стоимость билета.</p>
+              <p class="gap">Улица бистро и число мест не названы. Цену для одного или двух человек тоже ещё назовут.</p>
+              <p><a class="btn" id="ticket-cta" href="oplata.html?event=ny2026&people=3">Купить билет</a></p>
+            </div>
           </div>
         </article>
       </div>
@@ -132,10 +131,11 @@
         <p class="kicker">Беззвучно</p>
         <h2>Можно не вслух. Напиши, как есть. Я прочитаю.</h2>
         <p>Для родителей, педагогов и команд: когда дома все спят, а поговорить нужно.</p>
-        <p>ИИ-ассистент, который разговаривает голосами Ани и Алёны.</p>
-        <p>Бот среды Громко в Telegram — для момента, когда на часах 23:40, дома все спят, а нужно поговорить. Про ребёнка, ученика, коллегу — или про себя.</p>
+        <p>ИИ-ассистент, который разговаривает голосами основателей проекта: Ани и Алёны.</p>
         <p>На первом этапе ассистент бесплатный. Чтобы им пользоваться, подпишитесь на нас в <a href="https://www.instagram.com/gromko.project/">Instagram</a> и в <a href="https://t.me/gromko.project">Telegram</a>.</p>
         <p class="gap">Подключение сделают авторы ассистента вместе с нами. Срок ещё уточняют.</p>
+        <p class="gap">Текст про подписку и тарифы пока скрыт: его оформят позже.</p>
+        <div class="hidden">
         <h3>Чем отличается от других нейросетей</h3>
         <ul>
           <li>Создан нами: не готовая нейросеть, а наш собственный ассистент.</li>
@@ -193,33 +193,11 @@
           </label>
           <button class="btn" type="submit">Оставить заявку</button>
         </form>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="wrap split">
-        <div>
-          <p class="kicker">Аня и Алёна</p>
-          <h2>Педагоги и психологи. Королевы родительских чатов в отставке.</h2>
-          <p>Решили, что каждому нужно место, где можно громко, — и сделали его.</p>
-          <p><a href="o-proekte.html">О проекте</a></p>
-        </div>
-        <div class="people">
-          <article class="person">
-            <div class="photo">Портрет Ани. Команда отберёт снимки, будут кадры со встречи 26 декабря.</div>
-            <h3>Аня Шилова</h3>
-            <p class="role">Психолог и педагог, креативный продюсер</p>
-          </article>
-          <article class="person">
-            <div class="photo">Портрет Алёны. Команда отберёт снимки, будут кадры со встречи 26 декабря.</div>
-            <h3>Алёна Прохорова</h3>
-            <p class="role">Педагог, идейный вдохновитель</p>
-          </article>
         </div>
       </div>
     </section>
   </main>
-  <script src="js/data.js?v=5"></script>
-  <script src="js/site.js?v=5"></script>
+  <script src="js/data.js?v=6"></script>
+  <script src="js/site.js?v=6"></script>
 </body>
 </html>

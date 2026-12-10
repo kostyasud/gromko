@@ -504,11 +504,23 @@
     });
   }
 
+  function bindFolds() {
+    document.querySelectorAll("[data-fold]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var panel = document.getElementById(btn.getAttribute("aria-controls"));
+        if (!panel) return;
+        var open = btn.getAttribute("aria-expanded") === "true";
+        btn.setAttribute("aria-expanded", open ? "false" : "true");
+        panel.classList.toggle("hidden", open);
+      });
+    });
+  }
+
   function renderAssistant() {
     var root = document.createElement("div");
     root.className = "assist";
     root.innerHTML =
-      '<button class="assist-open" type="button" aria-label="Написать беззвучно">Без<br>звучно</button>' +
+      '<button class="assist-open" type="button" aria-label="Беззвучно">Беззвучно</button>' +
       '<div class="assist-panel hidden" role="dialog" aria-label="Беззвучно">' +
       '<div class="assist-head"><b>Беззвучно</b><button class="icon-btn" type="button" data-close aria-label="Закрыть">×</button></div>' +
       '<div class="assist-log" id="assist-log"><div class="bubble">Можно не вслух. Напиши, как есть. Я прочитаю. На первом этапе это бесплатно, если вы подписаны на нас в Instagram и Telegram.</div></div>' +
@@ -549,6 +561,7 @@
     renderAfisha();
     applyHero();
     applySold();
+    bindFolds();
     bindCalc();
     bindForms();
     bindConditional();
